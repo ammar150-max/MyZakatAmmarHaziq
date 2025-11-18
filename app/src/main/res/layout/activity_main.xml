@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#f3f4f6"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Instructions/Notice -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/instructions"
+            android:textColor="@color/design_default_color_secondary_variant"
+            android:paddingBottom="12dp"
+            android:textSize="14sp" />
+
+        <!-- Card for Inputs -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- 1. Gold Weight Input -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/gold_weight_grams"
+                    android:textStyle="bold"
+                    android:textColor="@color/black" />
+
+                <EditText
+                    android:id="@+id/goldWeightInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints=""
+                    android:hint="@string/gold_weight_hint"
+                    android:inputType="numberDecimal"
+                    android:minHeight="48dp" />
+
+                <!-- 2. Current Gold Value Input -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/current_gold_value"
+                    android:textStyle="bold"
+                    android:textColor="@color/black" />
+
+                <EditText
+                    android:id="@+id/goldValueInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints=""
+                    android:hint="@string/gold_value_hint"
+                    android:inputType="numberDecimal"
+                    android:minHeight="48dp" />
+
+                <!-- 3. Gold Type (Radio Group) -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/gold_type_nisab"
+                    android:textStyle="bold"
+                    android:textColor="@color/black"
+                    android:layout_marginBottom="8dp" />
+
+                <RadioGroup
+                    android:id="@+id/goldTypeGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:checkedButton="@id/radioKeep"
+                    android:background="@drawable/radio_group_border"
+                    android:padding="8dp"
+                    android:weightSum="2">
+
+                    <RadioButton
+                        android:id="@+id/radioKeep"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/keeping_85g"
+                        android:padding="8dp"
+                        android:buttonTint="@color/design_default_color_primary" />
+
+                    <RadioButton
+                        android:id="@+id/radioWear"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/wearing_200g"
+                        android:padding="8dp"
+                        android:buttonTint="@color/design_default_color_primary" />
+                </RadioGroup>
+
+                <!-- Calculate Button -->
+                <Button
+                    android:id="@+id/calculateButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/calculate_zakat"
+                    android:backgroundTint="@color/design_default_color_primary"
+                    android:textColor="@android:color/white"
+                    android:textSize="16sp"
+                    android:padding="12dp"
+                    android:stateListAnimator="@null"
+                    app:cornerRadius="8dp" />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Card for Results -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/calculation_results"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- Output 1: Total Gold Value -->
+                <LinearLayout style="@style/OutputRowStyle">
+                    <TextView style="@style/OutputLabel" android:text="@string/total_gold_value" />
+                    <TextView
+                        android:id="@+id/outputTotalValue"
+                        style="@style/OutputValue"
+                        tools:text="RM 0.00" />
+                </LinearLayout>
+
+                <!-- Output 2: Value Subject to Zakat -->
+                <LinearLayout style="@style/OutputRowStyle">
+                    <TextView style="@style/OutputLabel" android:text="@string/zakat_payable_value" />
+                    <TextView
+                        android:id="@+id/outputZakatPayableValue"
+                        style="@style/OutputValue"
+                        android:textColor="#FF9800"
+                        tools:text="RM 0.00" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:background="#e0e0e0"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp" />
+
+                <!-- Output 3: Total Zakat Due -->
+                <LinearLayout style="@style/OutputRowStyle" android:paddingTop="8dp" android:paddingBottom="8dp">
+                    <TextView style="@style/OutputLabel" android:text="@string/total_zakat_due" android:textSize="16sp" android:textStyle="bold"/>
+                    <TextView
+                        android:id="@+id/outputTotalZakat"
+                        style="@style/OutputValue"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:textColor="#4CAF50"
+                        tools:text="RM 0.00" />
+                </LinearLayout>
+
+                <!-- Helpful Notice -->
+                <TextView
+                    android:id="@+id/noticeMessage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:textAlignment="center"
+                    android:textSize="12sp"
+                    android:textColor="#757575"
+                    tools:text="Helpful message will appear here." />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
+</ScrollView>
